@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insta Reels Scroller - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="header-icon">🎬</div>
+        <div>
+          <h1>Insta Reels Scroller</h1>
+          <p class="subtitle">Advanced Settings & Configuration</p>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="saveBtn">
+        <span>💾</span> Save Settings
+      </button>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="general">General</button>
+      <button class="nav-tab" data-tab="filters">Filters</button>
+      <button class="nav-tab" data-tab="limits">Rate Limits</button>
+      <button class="nav-tab" data-tab="privacy">Privacy</button>
+      <button class="nav-tab" data-tab="help">Help</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- General Tab -->
+      <section class="tab-content active" id="general-tab">
+        <div class="section-card">
+          <h2>🎯 General Settings</h2>
+          <p class="section-description">Configure basic extension behavior</p>
+          
+          <div class="setting-item">
+            <div class="setting-header">
+              <label for="showHUD">
+                <strong>Show On-Page HUD</strong>
+                <span class="setting-description">Display status overlay on Instagram</span>
+              </label>
+              <div class="toggle-switch">
+                <input type="checkbox" id="showHUD" class="toggle-input">
+                <span class="toggle-slider"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <label for="delayInput">
+              <strong>Default Scroll Delay</strong>
+              <span class="setting-description">Time to wait before scrolling (0-10 seconds)</span>
+            </label>
+            <div class="input-group">
+              <input type="number" id="delayInput" min="0" max="10" step="0.5" class="form-input">
+              <span class="input-suffix">seconds</span>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <label>
+              <strong>Default Scroll Speed</strong>
+              <span class="setting-description">How quickly to scroll to next reel</span>
+            </label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="scrollSpeed" value="fast">
+                <span>⚡ Fast</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="scrollSpeed" value="normal">
+                <span>🚶 Normal</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="scrollSpeed" value="slow">
+                <span>🐌 Slow</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters Tab -->
+      <section class="tab-content" id="filters-tab">
+        <div class="section-card">
+          <h2>🎛️ URL Filters</h2>
+          <p class="section-description">Control where the extension operates</p>
+          
+          <div class="setting-item">
+            <label>
+              <strong>Whitelist URLs</strong>
+              <span class="setting-description">Only enable on these URLs (leave empty to allow all)</span>
+            </label>
+            <textarea id="whitelist" class="form-textarea" rows="4" placeholder="https://www.instagram.com/profile1/&#10;https://www.instagram.com/profile2/"></textarea>
+            <small class="help-text">Enter one URL per line</small>
+          </div>
+
+          <div class="setting-item">
+            <label>
+              <strong>Blacklist URLs</strong>
+              <span class="setting-description">Never enable on these URLs</span>
+            </label>
+            <textarea id="blacklist" class="form-textarea" rows="4" placeholder="https://www.instagram.com/accounts/login/&#10;https://www.instagram.com/blocked_profile/"></textarea>
+            <small class="help-text">Enter one URL per line</small>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h2>🔍 Content Filters</h2>
+          <p class="section-description">Filter based on reel properties</p>
+          
+          <div class="setting-item">
+            <div class="setting-header">
+              <label for="disablePrivate">
+                <strong>Disable on Private Profiles</strong>
+                <span class="setting-description">Don't auto-scroll on private accounts</span>
+              </label>
+              <div class="toggle-switch">
+                <input type="checkbox" id="disablePrivate" class="toggle-input">
+                <span class="toggle-slider"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <label for="maxComments">
+              <strong>Max Comments Filter</strong>
+              <span class="setting-description">Skip reels with more than X comments (0 to disable)</span>
+            </label>
+            <div class="input-group">
+              <input type="number" id="maxComments" min="0" max="10000" step="100" class="form-input">
+              <span class="input-suffix">comments</span>
+            </div>
+            <small class="help-text">Set to 0 to disable this filter</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rate Limits Tab -->
+      <section class="tab-content" id="limits-tab">
+        <div class="section-card">
+          <h2>⏱️ Rate Limiting</h2>
+          <p class="section-description">Prevent excessive automation</p>
+          
+          <div class="alert alert-info">
+            <strong>ℹ️ Why rate limits?</strong>
+            <p>Rate limits help prevent the extension from appearing as bot-like behavior, which could violate Instagram's terms of service.</p>
+          </div>
+
+          <div class="setting-item">
+            <label for="maxPerHour">
+              <strong>Max Scrolls Per Hour</strong>
+              <span class="setting-description">Maximum automatic scrolls in one hour</span>
+            </label>
+            <div class="input-group">
+              <input type="number" id="maxPerHour" min="1" max="1000" class="form-input">
+              <span class="input-suffix">scrolls</span>
+            </div>
+            <small class="help-text">Recommended: 50-100 scrolls per hour</small>
+          </div>
+
+          <div class="setting-item">
+            <label for="maxPerSession">
+              <strong>Max Scrolls Per Session</strong>
+              <span class="setting-description">Maximum scrolls before requiring browser restart</span>
+            </label>
+            <div class="input-group">
+              <input type="number" id="maxPerSession" min="1" max="5000" class="form-input">
+              <span class="input-suffix">scrolls</span>
+            </div>
+            <small class="help-text">Recommended: 300-500 scrolls per session</small>
+          </div>
+
+          <div class="stats-display">
+            <h3>Current Session Statistics</h3>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-value" id="currentScrolls">0</div>
+                <div class="stat-label">Total Scrolls</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="currentHourly">0</div>
+                <div class="stat-label">This Hour</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="sessionTime">0m</div>
+                <div class="stat-label">Session Time</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy Tab -->
+      <section class="tab-content" id="privacy-tab">
+        <div class="section-card">
+          <h2>🔒 Privacy & Data</h2>
+          <p class="section-description">Your privacy is our priority</p>
+          
+          <div class="alert alert-success">
+            <strong>✅ Privacy Guarantee</strong>
+            <p>This extension does NOT:</p>
+            <ul>
+              <li>Collect or store your Instagram credentials</li>
+              <li>Access your personal messages or profile data</li>
+              <li>Track your browsing outside Instagram</li>
+              <li>Send your data to external servers</li>
+              <li>Use cookies or fingerprinting</li>
+            </ul>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-header">
+              <label for="analytics">
+                <strong>Anonymous Usage Analytics</strong>
+                <span class="setting-description">Help improve the extension (optional)</span>
+              </label>
+              <div class="toggle-switch">
+                <input type="checkbox" id="analytics" class="toggle-input">
+                <span class="toggle-slider"></span>
+              </div>
+            </div>
+            <div class="analytics-info">
+              <strong>What we collect (if enabled):</strong>
+              <ul>
+                <li>Total scroll count (number only)</li>
+                <li>Average delay setting</li>
+                <li>Extension version</li>
+                <li>Browser type (Chrome/Edge/etc.)</li>
+              </ul>
+              <strong>What we DON'T collect:</strong>
+              <ul>
+                <li>Your Instagram username or profile</li>
+                <li>URLs you visit</li>
+                <li>Content you view</li>
+                <li>Any personally identifiable information</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="data-management">
+            <h3>Data Management</h3>
+            <div class="button-group">
+              <button class="btn btn-secondary" id="exportBtn">
+                <span>📥</span> Export Settings
+              </button>
+              <button class="btn btn-secondary" id="importBtn">
+                <span>📤</span> Import Settings
+              </button>
+              <button class="btn btn-danger" id="clearBtn">
+                <span>🗑️</span> Clear All Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Help Tab -->
+      <section class="tab-content" id="help-tab">
+        <div class="section-card">
+          <h2>❓ Help & Documentation</h2>
+          
+          <div class="help-section">
+            <h3>🚀 Getting Started</h3>
+            <ol>
+              <li>Navigate to Instagram Reels (any reel page)</li>
+              <li>Click the extension icon in your toolbar</li>
+              <li>Toggle "Extension Enabled" to ON</li>
+              <li>Adjust delay and speed to your preference</li>
+              <li>Watch as reels automatically advance!</li>
+            </ol>
+          </div>
+
+          <div class="help-section">
+            <h3>⌨️ Keyboard Shortcuts</h3>
+            <table class="shortcuts-table">
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></td>
+                <td>Toggle extension on/off</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></td>
+                <td>Pause/resume auto-scroll</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td>
+                <td>Skip to next reel immediately</td>
+              </tr>
+              <tr>
+                <td><kbd>Space</kbd></td>
+                <td>Pause/resume (when on page)</td>
+              </tr>
+            </table>
+            <small class="help-text">Use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd> on Mac</small>
+          </div>
+
+          <div class="help-section">
+            <h3>🐛 Troubleshooting</h3>
+            <div class="accordion">
+              <div class="accordion-item">
+                <button class="accordion-header">Extension not working?</button>
+                <div class="accordion-content">
+                  <p>Try these steps:</p>
+                  <ul>
+                    <li>Make sure you're on an Instagram Reels page</li>
+                    <li>Check that the extension is enabled in the popup</li>
+                    <li>Refresh the Instagram page</li>
+                    <li>Check rate limits haven't been reached</li>
+                  </ul>
+                </div>
+              </div>
+              
+              <div class="accordion-item">
+                <button class="accordion-header">Scrolling too fast or slow?</button>
+                <div class="accordion-content">
+                  <p>Adjust the delay slider in the popup (0-10 seconds) and choose your preferred scroll speed (Fast/Normal/Slow).</p>
+                </div>
+              </div>
+              
+              <div class="accordion-item">
+                <button class="accordion-header">Is this safe to use?</button>
+                <div class="accordion-content">
+                  <p>Yes! The extension:</p>
+                  <ul>
+                    <li>Only simulates user scrolling behavior</li>
+                    <li>Includes rate limits to prevent bot-like patterns</li>
+                    <li>Doesn't interact with Instagram's API</li>
+                    <li>Respects your privacy completely</li>
+                  </ul>
+                  <p><strong>Note:</strong> While we've designed this to be safe, using any automation tool carries some risk. Use responsibly and avoid extreme rate limits.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="help-section">
+            <h3>⚖️ Terms of Service Compliance</h3>
+            <div class="alert alert-warning">
+              <strong>⚠️ Important Notice</strong>
+              <p>This extension automates scrolling behavior on Instagram. While it's designed to mimic natural user behavior with rate limiting, be aware that:</p>
+              <ul>
+                <li>Instagram's Terms of Service generally prohibit automated interactions</li>
+                <li>This tool is for personal use and convenience only</li>
+                <li>Use conservative rate limits (we recommend defaults)</li>
+                <li>We are not responsible for any account restrictions</li>
+              </ul>
+              <p><strong>Best practices:</strong> Use moderate settings, take breaks, and don't run continuously for hours.</p>
+            </div>
+          </div>
+
+          <div class="help-section">
+            <h3>📝 Version Information</h3>
+            <p><strong>Version:</strong> 1.0.0</p>
+            <p><strong>Manifest Version:</strong> 3</p>
+            <p><strong>Last Updated:</strong> November 2025</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Made with ❤️ for Instagram enthusiasts</p>
+      <p class="footer-note">Use responsibly. Not affiliated with Instagram or Meta.</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
+
